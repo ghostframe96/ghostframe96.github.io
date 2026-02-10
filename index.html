@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GHOSTFRAME — Photographs of the forgotten</title>
+  <meta name="description" content="Documentary photography of abandoned and forgotten places. Prints, commissions and location scouting.">
+  <meta name="author" content="Khaled">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0c0b;
+      --ink: #e8e3d9;
+      --muted: #8a857b;
+      --candle: #c9a56a;
+      --line: #26241f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 20px;
+      line-height: 1.6;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 10;
+    }
+    a { color: var(--candle); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    .mono {
+      font-family: "Space Mono", monospace;
+      font-size: 13px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    nav .logo { font-family: "Space Mono", monospace; letter-spacing: .35em; font-size: 15px; }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav a { color: var(--muted); }
+
+    .hero { padding: 120px 0 100px; }
+    .hero h1 {
+      font-weight: 400;
+      font-size: clamp(48px, 8vw, 96px);
+      line-height: 1.02;
+      letter-spacing: -.01em;
+    }
+    .hero h1 em { color: var(--candle); }
+    .hero p { margin-top: 28px; max-width: 560px; color: var(--muted); font-style: italic; }
+
+    section { padding: 80px 0; border-top: 1px solid var(--line); }
+    section > .mono { margin-bottom: 40px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+    figure { position: relative; }
+    figure .frame { overflow: hidden; aspect-ratio: 3 / 4; background: #151513; }
+    figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.05);
+      transition: filter .6s ease, transform .8s ease;
+    }
+    figure:hover img { filter: grayscale(0); transform: scale(1.03); }
+    figcaption { margin-top: 14px; }
+    figcaption strong { display: block; font-weight: 600; font-size: 22px; }
+
+    .about p:not(.mono) { max-width: 680px; margin-bottom: 22px; font-size: 22px; }
+
+    .services { list-style: none; margin-bottom: 36px; }
+    .services li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 22px; }
+    .services li span { color: var(--muted); margin-right: 18px; font-family: "Space Mono", monospace; font-size: 13px; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+    }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--candle);
+      box-shadow: 0 0 10px var(--candle);
+      animation: flicker 3s infinite;
+    }
+    @keyframes flicker {
+      0%, 100% { opacity: 1; } 45% { opacity: .9; } 50% { opacity: .35; } 55% { opacity: .95; }
+    }
+
+    footer {
+      padding: 40px 0 60px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer .links { display: flex; gap: 24px; }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      nav ul { gap: 16px; }
+      nav .logo { letter-spacing: .22em; }
+      .hero { padding: 72px 0 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="logo">GHOSTFRAME</div>
+      <ul class="mono">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#bookings">Bookings</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <h1>I photograph<br><em>what's left behind.</em></h1>
+      <p>Towns swallowed by sand. Villages abandoned to the wind. Cities frozen in a single night.</p>
+    </header>
+
+    <section id="work">
+      <p class="mono">// selected series</p>
+      <div class="grid">
+        <figure>
+          <div class="frame"><img src="img/series-01.jpg" alt="Abandoned house half-buried in desert sand"></div>
+          <figcaption><span class="mono">Series 01 · Namibia</span><strong>Sand Inside</strong></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="img/series-02.jpg" alt="Empty stone village on a cliff under storm clouds"></div>
+          <figcaption><span class="mono">Series 02 · Italy</span><strong>The Village on the Cliff</strong></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="img/series-03.jpg" alt="Snow-covered abandoned city with a Ferris wheel"></div>
+          <figcaption><span class="mono">Series 03 · Ukraine</span><strong>Silent Since '86</strong></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <p class="mono">// about</p>
+      <p>I spent four years at university learning to talk to machines. Somewhere between my last exam and my graduation project, I noticed I cared more about the photos on my desktop than the code on my screen.</p>
+      <p>So I swapped the keyboard for a camera. Now I travel to the places people left behind and try to photograph the silence they left with them. It's the same mindset as debugging, really: walk into something broken and figure out what happened.</p>
+    </section>
+
+    <section id="bookings">
+      <p class="mono">// bookings &amp; commissions</p>
+      <ul class="services">
+        <li><span>01</span>Editorial &amp; documentary assignments</li>
+        <li><span>02</span>Location scouting for film &amp; game studios</li>
+        <li><span>03</span>Fine-art prints, limited editions</li>
+      </ul>
+      <p>For bookings, send a DM on Instagram: <a href="https://instagram.com/ghostframe96">@ghostframe96</a></p>
+      <div class="status mono"><span class="dot"></span>Open for bookings.</div>
+    </section>
+
+    <footer>
+      <span class="mono">© K. Lens Studio</span>
+      <div class="links mono">
+        <a href="https://instagram.com/ghostframe96">Instagram</a>
+        <a href="https://github.com/ghostframe96">GitHub</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
